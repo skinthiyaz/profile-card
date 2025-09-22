@@ -1,0 +1,364 @@
+:root {
+    --background: hsl(240, 15%, 4%);
+    --foreground: hsl(240, 5%, 96%);
+    --card: hsl(240, 12%, 8%);
+    --card-foreground: hsl(240, 5%, 96%);
+    --primary: hsl(280, 60%, 60%);
+    --primary-foreground: hsl(240, 5%, 96%);
+    --secondary: hsl(240, 8%, 15%);
+    --secondary-foreground: hsl(240, 5%, 85%);
+    --muted: hsl(240, 8%, 12%);
+    --muted-foreground: hsl(240, 5%, 65%);
+    --accent: hsl(280, 60%, 60%);
+    --accent-foreground: hsl(240, 5%, 96%);
+    --border: hsl(240, 8%, 18%);
+    --gradient-primary: linear-gradient(135deg, hsl(260, 70%, 65%), hsl(280, 60%, 60%));
+    --gradient-secondary: linear-gradient(135deg, hsl(240, 12%, 8%), hsl(240, 8%, 12%));
+    --shadow-profile: 0 20px 40px -12px hsla(260, 70%, 20%, 0.4);
+    --shadow-profile-hover: 0 25px 50px -12px hsla(260, 70%, 20%, 0.6);
+    --shadow-button: 0 4px 15px hsla(260, 70%, 65%, 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* Profile Card */
+.profile-card {
+    position: relative;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 auto;
+    background: var(--gradient-secondary);
+    border: 1px solid hsla(240, 8%, 18%, 0.5);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-profile);
+    transition: var(--transition-smooth);
+    overflow: hidden;
+    animation: scaleIn 0.2s ease-out;
+}
+
+.profile-card:hover {
+    box-shadow: var(--shadow-profile-hover);
+}
+
+.background-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-primary);
+    opacity: 0.05;
+    transition: opacity 0.5s ease;
+}
+
+.profile-card:hover .background-overlay {
+    opacity: 0.1;
+}
+
+.floating-orb-1, .floating-orb-2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1rem);
+    animation: float 3s ease-in-out infinite;
+}
+
+.floating-orb-1 {
+    top: -2.5rem;
+    right: -2.5rem;
+    width: 5rem;
+    height: 5rem;
+    background: hsla(260, 70%, 65%, 0.1);
+}
+
+.floating-orb-2 {
+    bottom: -2.5rem;
+    left: -2.5rem;
+    width: 4rem;
+    height: 4rem;
+    background: hsla(280, 60%, 60%, 0.1);
+    animation-delay: 1s;
+}
+
+/* Card Content */
+.card-content {
+    position: relative;
+    padding: 2rem;
+}
+
+/* Avatar Section */
+.avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.avatar-container {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.avatar-glow {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 3px;
+}
+
+.avatar-container:hover .avatar-glow {
+    opacity: 1;
+}
+
+.avatar-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--card);
+    border-radius: 50%;
+}
+
+.avatar {
+    position: relative;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid hsla(240, 8%, 18%, 0.3);
+    transition: var(--transition-smooth);
+    z-index: 1;
+}
+
+.avatar-container:hover .avatar {
+    border-color: hsla(260, 70%, 65%, 0.5);
+    transform: scale(1.05);
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: -0.25rem;
+    right: -0.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: #10b981;
+    border-radius: 50%;
+    border: 2px solid var(--card);
+    animation: bounceIn 0.5s ease-out;
+}
+
+/* User Info */
+.user-info {
+    text-align: center;
+}
+
+.user-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--foreground);
+    transition: color 0.3s ease;
+    margin-bottom: 0.25rem;
+}
+
+.profile-card:hover .user-name {
+    color: var(--primary);
+}
+
+.user-title {
+    color: var(--primary);
+    font-weight: 500;
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+}
+
+.user-location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    gap: 0.25rem;
+}
+
+.icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Bio */
+.bio {
+    margin-bottom: 1.5rem;
+}
+
+.bio-text {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Skills */
+.skills-section {
+    margin-bottom: 1.5rem;
+}
+
+.skills-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 0.75rem;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-badge {
+    background: hsla(240, 8%, 15%, 0.8);
+    color: var(--secondary-foreground);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    border: 1px solid hsla(240, 8%, 18%, 0.3);
+    transition: var(--transition-smooth);
+    cursor: default;
+}
+
+.skill-badge:hover {
+    background: hsla(260, 70%, 65%, 0.2);
+    color: var(--primary);
+    transform: scale(1.05);
+}
+
+/* Join Date */
+.join-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    margin-bottom: 1.5rem;
+    gap: 0.25rem;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: scale(1.05) translateY(-1px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--foreground);
+    border: 1px solid hsla(240, 8%, 18%, 0.5);
+}
+
+.btn-outline:hover {
+    /* border-color: hsla(260, 70%, 65%, 0.5); */
+    border-color: hsla(29, 100%, 50%);
+    background: hsla(260, 70%, 65%, 0.1);
+    transform: scale(1.05) translateY(-1px);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--foreground);
+    border: 1px solid hsla(240, 8%, 18%, 0.5);
+}
+
+.btn-ghost:hover {
+    border-color: hsla(29, 100%, 50%);
+    background: hsla(260, 70%, 65%, 0.1);
+    transform: scale(1.05) translateY(-1px);
+}
+
+/* Animations */
+@keyframes scaleIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .profile-card {
+        max-width: 100%;
+        margin: 0;
+    }
+    
+    .card-content {
+        padding: 1.5rem;
+    }
+    
+    .avatar {
+        width: 5rem;
+        height: 5rem;
+    }
+    
+    .user-name {
+        font-size: 1.25rem;
+    }
+    
+    .user-title {
+        font-size: 1rem;
+    }
+}
